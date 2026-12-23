@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tintas Nocturnas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header-principal">
+    <div class="marca">
+      <img src="imagenes/logo-tn.png" alt="Logo Tintas Nocturnas" class="logo-img" />
+      <span class="titulo-marca">TINTAS NOCTURNAS</span>
+    </div>
+
+    <nav class="nav-principal">
+      <button id="btn-inicio" class="btn-nav" type="button">Inicio</button>
+
+      <div class="dropdown-categorias">
+        <button id="btn-categorias" class="btn-nav" type="button">Categorías</button>
+        <ul id="lista-categoria" class="lista-categoria">
+          <li><button type="button" data-categorias="Todos">Todos</button></li>
+          <li><button type="button" data-categorias="Clasicos">Clasicos</button></li>
+          <li><button type="button" data-categorias="Juveniles">Juveniles</button></li>
+          <li><button type="button" data-categorias="Fantasia">Fantasia</button></li>
+          <li><button type="button" data-categorias="Thriller y Suspenso">Thriller y Suspenso</button></li>
+          <li><button type="button" data-categorias="Cuentos">Cuentos</button></li>
+          <li><button type="button" data-categorias="Filosofia">Filosofia</button></li>
+          <li><button type="button" data-categorias="Literatura y Ficcion">Literatura y Ficcion</button></li>
+          <li><button type="button" data-categorias="Mangas">Mangas</button></li>
+        </ul>
+      </div>
+
+      <button id="btn-guardados" class="btn-guardados" type="button" aria-label="Libros guardados">
+        <span>Guardados</span>
+        <span id="contador-guardados" class="contador-guardados-badge">0</span>
+      </button>
+
+      <button id="btn-abrir-carrito" class="btn-carrito" type="button" aria-label="Abrir carrito">
+        <svg class="icono-carrito-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="18" cy="20" r="1.5"></circle>
+          <path d="M2.5 3h2.5l2.2 11.2a2 2 0 0 0 2 1.6h9.3a2 2 0 0 0 1.9-1.5L22 7H6.2"></path>
+        </svg>
+        <span id="contador-carrito" class="contador-carrito-badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="contenedor-principal">
+    <div class="buscador-container">
+      <input
+        type="text"
+        id="buscador"
+        placeholder="Buscar por título o autor..."
+        autocomplete="off"
+      />
+      <div class="barra-resultados">
+        <span id="contador-resultados"></span>
+        <label class="orden-wrapper" for="ordenar-catalogo">
+          <span>Ordenar:</span>
+          <select id="ordenar-catalogo" class="select-orden">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Menor precio</option>
+            <option value="precio-desc">Mayor precio</option>
+            <option value="titulo-asc">A – Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <h1 id="titulo-seccion" class="titulo-seccion">Todos los Libros y Mangas</h1>
+
+    <section id="catalogo-libros" class="grilla-libros"></section>
+  </main>
+
+  <footer class="footer-principal">
+    <div class="footer-contenido">
+      <img src="imagenes/logo-tn.png" alt="Logo Tintas Nocturnas" class="footer-logo" />
+      <p class="footer-frase">“Leer también es quedarse despierto.”</p>
+      <span class="footer-copy">Tintas Nocturnas · 2026</span>
+    </div>
+  </footer>
+
+  <button id="btn-subir" class="btn-subir" type="button" aria-label="Volver arriba">↑</button>
+
+  <!-- Panel lateral del carrito -->
+  <aside id="panel-carrito" class="panel-carrito">
+    <div class="carrito-header">
+      <h2>Tu Carrito</h2>
+      <button id="btn-cerrar-carrito" class="btn-cerrar-carrito" type="button">X</button>
+    </div>
+
+    <div id="items-carrito" class="items-carrito"></div>
+
+    <div class="carrito-footer">
+      <p class="total-carrito">Total: Gs. <strong id="precio-total">0</strong></p>
+      <div class="carrito-botones">
+        <button id="btn-vaciar-carrito" class="btn-vaciar" type="button">Vaciar</button>
+        <button id="btn-comprar" class="btn-comprar" type="button">Comprar</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal de detalle del libro -->
+  <div id="modal-libro" class="modal-libro" aria-hidden="true">
+    <div class="modal-libro-contenido">
+      <button id="cerrar-modal-libro" class="cerrar-modal-libro" type="button">X</button>
+
+      <div class="modal-libro-grid">
+        <div class="modal-libro-imagen">
+          <img id="modal-img" src="" alt="Portada del libro" />
+        </div>
+        <div class="modal-libro-info">
+          <span id="modal-categoria" class="modal-badge"></span>
+          <h2 id="modal-titulo"></h2>
+          <p id="modal-autor" class="modal-autor"></p>
+          <p id="modal-precio" class="modal-precio"></p>
+
+          <div class="modal-acciones">
+            <div class="selector-cantidad">
+              <span class="label-cantidad">Cantidad</span>
+              <div class="controles-cantidad">
+                <button id="modal-menos" class="btn-cantidad" type="button">−</button>
+                <span id="modal-cantidad" class="valor-cantidad">1</span>
+                <button id="modal-mas" class="btn-cantidad" type="button">+</button>
+              </div>
+            </div>
+
+            <button id="modal-agregar" class="btn-agregar-modal" type="button">
+              Agregar al carrito
+            </button>
+            <button id="modal-guardar" class="btn-guardar-modal" type="button">
+              ♡ Guardar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-libro-descripcion">
+        <h3>Descripción</h3>
+        <p id="modal-descripcion"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="catalogo.js"></script>
+</body>
+</html>
